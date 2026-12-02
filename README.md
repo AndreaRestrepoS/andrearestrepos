@@ -20,7 +20,7 @@ Sitio estático (HTML + CSS + JavaScript vanilla) con el CV de Andrea Restrepo, 
 | Qué | Dónde | Cómo |
 |---|---|---|
 | **Foto de perfil** (opcional) | `assets/img/andrea.jpg` | Ya incluida: recorte 4:5 (576 × 720) de `andrearestrepos.jpg`, sin la marca de agua "PhotoBoost". Si hay una versión original de mayor resolución y sin marca, reemplázala con el mismo nombre (ideal 960 × 1200). |
-| **URL del sitio** | `index.html` (`canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD `url` e `image`) | Buscar `https://USUARIO.github.io/REPOSITORIO/` y reemplazar por la URL definitiva (o el dominio propio). |
+| **URL del sitio** (solo si cambia) | `index.html` (`canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD `url` e `image`) y `cv.html` (`canonical`) | Hoy apunta a `https://andrearestrepos.github.io/andrearestrepos/`. Si usas un dominio propio, reemplaza esa URL. |
 | **CV en PDF** | `assets/docs/CV_Andrea_Restrepo_2026.pdf` | Generado desde `cv.html` (ver «Regenerar el PDF»). Si cambias el contenido del CV, actualízalo en `index.html` **y** en `cv.html` y vuelve a generarlo. |
 | **Imagen para redes (opcional)** | `assets/img/og-image.png` | Ya incluye una versión 1200 × 630 con nombre, cargo y frase. Cámbiala si quieres usar la foto. |
 
