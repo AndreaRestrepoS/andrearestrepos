@@ -1,0 +1,56 @@
+# Despliega el sitio estático en GitHub Pages en cada push a main.
+# Requiere: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+name: Desplegar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # permite lanzarlo a mano desde la pestaña Actions
+
+# Permisos mínimos para publicar en Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Un solo despliegue a la vez; no cancela uno en curso
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@v4
+
+      - name: Configurar Pages
+        uses: actions/configure-pages@v5
+
+      # Copia solo los archivos públicos del sitio a _site
+      # (deja fuera README, configuración del repo, .graphify y la foto original con marca de agua).
+      - name: Preparar los archivos del sitio
+        run: |
+          mkdir -p _site
+          cp index.html cv.html .nojekyll _site/
+          rsync -a --exclude 'img/andrearestrepos.jpg' assets/ _site/assets/
+          [ -f CNAME ] && cp CNAME _site/ || true
+          echo "Archivos publicados:"
+          find _site -type f | sort
+
+      - name: Subir el artefacto
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

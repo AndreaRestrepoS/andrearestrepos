@@ -1,0 +1,300 @@
+/* ==========================================================================
+   CV imprimible (A4) · Andrea Restrepo
+   Diseño a dos columnas: barra lateral navy (contacto, competencias,
+   formación, certificaciones, idiomas, herramientas) + cuerpo (perfil,
+   cifras, experiencia y docencia).
+   Se usa para generar assets/docs/CV_Andrea_Restrepo_2026.pdf
+   ========================================================================== */
+
+:root {
+  --navy: #0B1220;
+  --navy-2: #16213A;
+  --amber: #E0A526;
+  --amber-ink: #7A5200;
+  --ink: #1A2030;
+  --muted: #4D5568;
+  --line: #E2DED5;
+  --side-fg: #E4E8F0;
+  --side-muted: #A9B3C6;
+  --side-line: rgba(255, 255, 255, 0.14);
+
+  --side-w: 66mm;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+h1, h2, h3, p, ul, li, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+
+html {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 8.6pt;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   Página A4. El fondo de la barra lateral se pinta en el lienzo (html), que en
+   impresión cubre la página completa, incluidos los márgenes: así la barra
+   llega de borde a borde en todas las páginas.
+   -------------------------------------------------------------------------- */
+@page { size: A4; margin: 0; }
+
+@media print {
+  html { background: linear-gradient(90deg, var(--navy) 0 var(--side-w), #fff var(--side-w)); }
+  /* Márgenes superior/inferior en cada página: el relleno se repite en cada
+     fragmento de columna (box-decoration-break: clone). */
+  .cv > .side, .cv > .main {
+    padding-top: 13mm;
+    padding-bottom: 12mm;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+}
+
+/* Vista en pantalla: simula la hoja */
+@media screen {
+  html { background: #D9DCE3; }
+  body {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 10mm auto;
+    padding: 13mm 0 12mm;
+    background: linear-gradient(90deg, var(--navy) 0 var(--side-w), #fff var(--side-w));
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  }
+}
+
+.cv {
+  display: grid;
+  grid-template-columns: var(--side-w) 1fr;
+  align-items: start;
+}
+
+/* ==========================================================================
+   Barra lateral
+   ========================================================================== */
+.side {
+  padding: 0 7mm 0 8mm;
+  color: var(--side-fg);
+}
+
+.side__photo {
+  width: 40mm;
+  aspect-ratio: 4 / 5;
+  margin: 0 auto 6mm;
+  border-radius: 20mm 20mm 2mm 2mm;
+  overflow: hidden;
+  border: 0.4mm solid rgba(224, 165, 38, 0.55);
+}
+.side__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.side__block { margin-bottom: 5.5mm; break-inside: avoid; }
+.side__block--flow { break-inside: auto; }
+
+.side__title {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  margin-bottom: 2.4mm;
+  padding-bottom: 1.4mm;
+  border-bottom: 0.3mm solid var(--side-line);
+  font-family: var(--font-sans);
+  font-size: 7pt;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amber);
+  break-after: avoid;
+}
+
+/* Contacto */
+.contact li {
+  display: flex;
+  align-items: center;
+  gap: 2.2mm;
+  margin-bottom: 1.6mm;
+  font-size: 8pt;
+  color: var(--side-fg);
+  word-break: break-word;
+}
+.contact svg { flex: none; width: 3.6mm; height: 3.6mm; color: var(--amber); }
+
+/* Competencias agrupadas */
+.skill { margin-bottom: 2.6mm; break-inside: avoid; }
+.skill__name {
+  margin-bottom: 1.2mm;
+  font-family: var(--font-display);
+  font-size: 9pt;
+  font-weight: 500;
+  color: #fff;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 1.1mm; }
+.chips li {
+  padding: 0.5mm 1.9mm;
+  border: 0.25mm solid rgba(255, 255, 255, 0.22);
+  border-radius: 10mm;
+  font-size: 6.8pt;
+  line-height: 1.4;
+  color: var(--side-fg);
+}
+
+/* Listas de formación */
+.edu li { margin-bottom: 2mm; break-inside: avoid; }
+.edu__name { display: block; font-size: 8pt; font-weight: 500; color: #fff; line-height: 1.3; }
+.edu__meta { display: block; font-size: 7.2pt; color: var(--side-muted); }
+.edu__meta b { font-weight: 600; color: var(--amber); }
+
+/* Certificaciones */
+.certs li {
+  position: relative;
+  padding-left: 3.4mm;
+  margin-bottom: 1.5mm;
+  font-size: 7.6pt;
+  line-height: 1.35;
+  color: var(--side-fg);
+  break-inside: avoid;
+}
+.certs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.3mm;
+  width: 1.4mm;
+  height: 1.4mm;
+  background: var(--amber);
+  transform: rotate(45deg);
+}
+
+/* Idiomas */
+.lang { display: flex; justify-content: space-between; align-items: baseline; font-size: 8pt; margin-bottom: 1.2mm; }
+.lang span:last-child { color: var(--side-muted); font-size: 7.4pt; }
+
+/* ==========================================================================
+   Cuerpo
+   ========================================================================== */
+.main { padding: 0 12mm 0 9mm; }
+
+.head { padding-bottom: 4.5mm; border-bottom: 0.6mm solid var(--navy); margin-bottom: 4.5mm; }
+.head__thread {
+  margin-bottom: 2mm;
+  font-size: 6.8pt;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.head__thread b { color: var(--amber-ink); font-weight: 600; }
+.head__name {
+  font-family: var(--font-display);
+  font-size: 30pt;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+}
+.head__role { margin-top: 2mm; font-size: 8.8pt; font-weight: 500; color: var(--muted); }
+.head__role span { color: var(--amber-ink); padding: 0 1mm; }
+.head__claim {
+  margin-top: 2.4mm;
+  font-family: var(--font-display);
+  font-size: 12pt;
+  color: var(--navy);
+}
+.head__claim em { color: var(--amber-ink); }
+
+.section { margin-bottom: 5mm; }
+.section__title {
+  display: flex;
+  align-items: center;
+  gap: 2.5mm;
+  margin-bottom: 3mm;
+  font-family: var(--font-sans);
+  font-size: 7.6pt;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--navy);
+  break-after: avoid;
+}
+.section__title::after { content: ""; flex: 1; height: 0.3mm; background: var(--navy); }
+
+.profile { font-size: 8.8pt; line-height: 1.55; color: var(--ink); }
+
+/* Cifras clave */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2mm;
+  margin-top: 3.5mm;
+}
+.metric {
+  padding: 2mm 2.4mm 2.2mm;
+  border-top: 0.6mm solid var(--amber);
+  background: #F7F5F0;
+  break-inside: avoid;
+}
+.metric__value {
+  font-family: var(--font-display);
+  font-size: 15pt;
+  line-height: 1;
+  color: var(--navy);
+  font-variant-numeric: lining-nums;
+}
+.metric__value small { font-size: 8pt; color: var(--amber-ink); margin-left: 0.4mm; }
+.metric__label { margin-top: 1mm; font-size: 6.6pt; line-height: 1.3; color: var(--muted); }
+
+/* Experiencia */
+.job { padding-bottom: 3.2mm; margin-bottom: 3.2mm; border-bottom: 0.25mm solid var(--line); }
+.job:last-child { border-bottom: 0; }
+.job__head { break-inside: avoid; break-after: avoid; }
+.job__top { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+.job__company { font-family: var(--font-display); font-size: 11.5pt; font-weight: 500; color: var(--navy); line-height: 1.2; }
+.job__period {
+  flex: none;
+  font-size: 7pt;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber-ink);
+}
+.job__role { margin-top: 0.4mm; font-size: 8.4pt; font-weight: 600; color: var(--muted); }
+.job__summary { margin-top: 1.4mm; font-size: 8.4pt; color: var(--ink); }
+.job__list { margin-top: 1.2mm; }
+.job__list li {
+  position: relative;
+  padding-left: 3.6mm;
+  margin-bottom: 0.9mm;
+  font-size: 8.2pt;
+  line-height: 1.42;
+  break-inside: avoid;
+}
+.job__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2mm;
+  width: 1.8mm;
+  height: 0.3mm;
+  background: var(--amber);
+}
+
+.prev li { margin-bottom: 1.4mm; font-size: 8.2pt; break-inside: avoid; }
+.prev strong { font-weight: 600; color: var(--navy); }
+.prev span { color: var(--amber-ink); font-weight: 600; font-size: 7pt; margin-left: 1mm; }
+.prev em { display: block; font-style: normal; color: var(--muted); }
+
+/* Docencia */
+.teach { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm 6mm; }
+.teach li { break-inside: avoid; }
+.teach__period { font-size: 6.8pt; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber-ink); }
+.teach__name { font-family: var(--font-display); font-size: 9.6pt; font-weight: 500; color: var(--navy); line-height: 1.25; }
+.teach__desc { font-size: 7.8pt; color: var(--muted); line-height: 1.38; }
